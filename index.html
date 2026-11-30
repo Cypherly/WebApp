@@ -3,837 +3,528 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cypherly Labs | Advanced AI Security Research & Penetration Testing Agent</title>
-    <meta name="description" content="Cypherly Labs is a premier security research company utilizing proprietary autonomous AI agents to discover vulnerabilities in LLMs, open-source packages, and enterprise code bases.">
-    
-    <!-- Theme & Global Styles -->
+    <title>Cypherly Labs — Autonomous Attack Surface Management & Red Team Agents</title>
+    <meta name="description" content="Cypherly Labs builds Sentinel, an autonomous external attack surface management platform, and Jupiter, a red team agent that validates what is actually exploitable on your web apps.">
     <link rel="stylesheet" href="./css/theme.css">
-    
-    <!-- Inline page styles for specific layout adjustments -->
+    <link rel="icon" type="image/png" href="./assets/images/cypherly-logo.png">
     <style>
-        /* Hero Specifics */
+        /* ============ NAV ============ */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.9rem 2.5rem;
+            background: rgba(3,3,5,0.75);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+        .nav-brand img { width: 38px; height: 38px; border-radius: 8px; }
+        .nav-brand span {
+            font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+            color: var(--text-bright); letter-spacing: 2px;
+        }
+        .nav-brand span em { color: var(--primary); font-style: normal; }
+        .nav-links { display: flex; align-items: center; gap: 2rem; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+            font-weight: 500; transition: color var(--transition-fast);
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta {
+            padding: 0.55rem 1.3rem; border: 1px solid var(--border-glow);
+            border-radius: var(--border-radius-md); color: var(--primary) !important;
+            background: var(--primary-glow);
+        }
+        @media (max-width: 820px) { .nav-links { display: none; } }
+
+        /* ============ HERO ============ */
         .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 100px;
-            position: relative;
-            overflow: hidden;
+            min-height: 100vh; display: flex; align-items: center;
+            position: relative; overflow: hidden; padding: 140px 2.5rem 80px;
         }
-
-        .hero-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.8;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            max-width: 650px;
-        }
-
+        .hero-canvas { position: absolute; inset: 0; z-index: -1; opacity: 0.85; }
+        .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+        @media (max-width: 980px) { .hero-inner { grid-template-columns: 1fr; } }
         .hero-tag {
-            font-family: var(--font-mono);
-            color: var(--primary);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-family: var(--font-mono); color: var(--primary); font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1.5rem;
+            display: flex; align-items: center; gap: 10px;
         }
-
         .hero-tag::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--primary);
-            display: inline-block;
-            animation: pulse-green 1.5s infinite;
+            content: ''; width: 8px; height: 8px; background: var(--primary);
+            border-radius: 50%; box-shadow: 0 0 8px var(--primary);
+            display: inline-block; animation: pulse-green 1.5s infinite;
         }
-
+        @keyframes pulse-green { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
         .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            font-weight: 800;
+            font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.08; font-weight: 800;
+            margin-bottom: 1.5rem; color: var(--text-bright);
         }
-
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-main);
-            margin-bottom: 2.5rem;
-            font-weight: 300;
-            line-height: 1.7;
+        .hero h1 .grad {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
+        .hero p.lead { font-size: 1.15rem; color: var(--text-main); font-weight: 300; line-height: 1.7; max-width: 620px; margin-bottom: 2.5rem; }
+        .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 
-        .hero-actions {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 2rem; border-radius: var(--border-radius-md);
+            background: linear-gradient(90deg, var(--primary), var(--primary-dim));
+            color: #03130a; font-weight: 700; text-decoration: none; font-size: 1rem;
+            box-shadow: 0 0 24px var(--primary-glow); transition: transform var(--transition-fast), box-shadow var(--transition-fast);
         }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px var(--primary-glow); }
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 2rem; border-radius: var(--border-radius-md);
+            border: 1px solid var(--border); color: var(--text-bright);
+            text-decoration: none; font-weight: 600; font-size: 1rem;
+            transition: border-color var(--transition-fast), color var(--transition-fast);
+        }
+        .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
 
-        /* Stats bar */
+        /* Hero terminal */
+        .hero-terminal {
+            background: rgba(7,7,10,0.85); border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg); overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px var(--primary-glow);
+            font-family: var(--font-mono); font-size: 0.82rem;
+        }
+        .term-bar {
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem;
+            border-bottom: 1px solid var(--border); background: rgba(13,13,20,0.9);
+        }
+        .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .term-title { margin-left: auto; color: var(--text-muted); font-size: 0.72rem; letter-spacing: 1px; }
+        .term-body { padding: 1.1rem 1.2rem; line-height: 1.75; min-height: 300px; color: var(--text-main); }
+        .term-body .t-ok { color: var(--primary); }
+        .term-body .t-warn { color: var(--warning); }
+        .term-body .t-dim { color: var(--text-muted); }
+        .term-body .t-crit { color: var(--danger); }
+        .cursor { display: inline-block; width: 8px; height: 14px; background: var(--primary); animation: blink 1s steps(1) infinite; vertical-align: middle; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ============ STATS ============ */
         .stats-bar {
-            background: rgba(13, 13, 20, 0.4);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 2.5rem 0;
-            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+            padding: 2.5rem 1rem; background: rgba(13,13,20,0.5); backdrop-filter: blur(8px);
+        }
+        .stats-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        @media (max-width: 820px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        .stat-item h3 { font-size: 2.4rem; color: var(--primary); margin-bottom: 0.3rem; text-shadow: 0 0 12px rgba(0,255,136,0.25); }
+        .stat-item p { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+
+        /* ============ SECTIONS ============ */
+        .section { padding: 6rem 2rem; position: relative; }
+        .container { max-width: 1150px; margin: 0 auto; }
+        .section-header { text-align: center; max-width: 760px; margin: 0 auto 4rem; }
+        .tag {
+            font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+            letter-spacing: 2.5px; color: var(--secondary); display: inline-block; margin-bottom: 1rem;
+        }
+        .section-header h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--text-bright); margin-bottom: 1rem; }
+        .section-header p { color: var(--text-muted); font-size: 1.05rem; font-weight: 300; }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        @media (max-width: 980px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .feature-grid { grid-template-columns: 1fr; } }
+        .feature-card {
+            background: var(--bg-surface); border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg); padding: 1.8rem;
+            transition: border-color var(--transition-normal), transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+        .feature-card:hover { border-color: var(--border-glow); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,255,136,0.08); }
+        .feature-icon {
+            width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            background: var(--primary-glow); border: 1px solid var(--border-glow);
+            font-size: 1.25rem; margin-bottom: 1.1rem;
+        }
+        .feature-card h3 { color: var(--text-bright); font-size: 1.1rem; margin-bottom: 0.6rem; }
+        .feature-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; }
+
+        .shot-frame {
+            background: rgba(7,7,10,0.9); border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg); overflow: hidden; margin-top: 3.5rem;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+        }
+        .shot-frame img { width: 100%; display: block; }
+        .shot-caption {
+            padding: 0.8rem 1.2rem; border-top: 1px solid var(--border);
+            font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
+            display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+        }
+        .shot-caption b { color: var(--primary); font-weight: 500; }
+        .shot-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 980px) { .shot-duo { grid-template-columns: 1fr; } }
+        .shot-duo .shot-frame { margin-top: 0; }
+
+        /* Jupiter terminal panel */
+        .jupiter-panel {
+            background: rgba(7,7,10,0.92); border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg); overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 40px rgba(255,51,102,0.08);
+            font-family: var(--font-mono); font-size: 0.82rem; max-width: 860px; margin: 3.5rem auto 0;
+        }
+        .jupiter-panel .term-body { min-height: 340px; }
+        .jupiter-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--danger);
+            border: 1px solid rgba(255,51,102,0.35); background: rgba(255,51,102,0.08);
+            padding: 0.35rem 0.9rem; border-radius: 99px; margin-bottom: 1.1rem;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            text-align: center;
-        }
-
-        .stat-item h3 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
-        }
-
-        .stat-item p {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin: 0;
-        }
-
-        /* Interactive Dashboard Widget styles */
-        .agent-showcase {
-            background: radial-gradient(circle at 80% 80%, rgba(0, 210, 255, 0.05), transparent 50%);
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 5rem;
-        }
-
-        .section-header .tag {
-            font-family: var(--font-mono);
-            color: var(--secondary);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .dashboard-container {
-            background: #050508;
-            border: 1px solid var(--border);
-            border-radius: var(--border-radius-lg);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 210, 255, 0.05);
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .dashboard-header {
-            background: #0d0d14;
-            padding: 1.25rem 2rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .dashboard-identity {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .dashboard-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--secondary);
-            box-shadow: 0 0 10px var(--secondary);
-            animation: pulse-cyan 2s infinite;
-        }
-
-        .dashboard-title {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--text-bright);
-            letter-spacing: 1px;
-        }
-
-        .dashboard-meta {
-            display: flex;
-            gap: 2rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .dashboard-meta span strong {
-            color: var(--text-bright);
-        }
-
-        .dashboard-layout {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            min-height: 520px;
-        }
-
-        .dashboard-sidebar {
-            background: #08080c;
-            border-right: 1px solid var(--border);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .sidebar-heading {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-        }
-
-        .scan-trigger-btn {
-            background: rgba(13, 13, 20, 0.8);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--border);
-            color: var(--text-main);
-            width: 100%;
-            text-align: left;
-            padding: 1rem;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: var(--transition-normal);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-radius: var(--border-radius-sm);
-        }
-
-        .scan-trigger-btn:hover, .scan-trigger-btn.active {
-            background: rgba(0, 210, 255, 0.05);
-            border-color: var(--secondary);
-            border-left-color: var(--secondary);
-            color: var(--text-bright);
-            box-shadow: 0 0 15px rgba(0, 210, 255, 0.05);
-        }
-
-        .scan-trigger-btn.active {
-            border-left-width: 4px;
-        }
-
-        .scan-trigger-btn .icon {
-            font-size: 1rem;
-            color: var(--text-muted);
-            transition: var(--transition-fast);
-        }
-
-        .scan-trigger-btn:hover .icon, .scan-trigger-btn.active .icon {
-            color: var(--secondary);
-            transform: translateX(3px);
-        }
-
-        .scan-stats {
-            margin-top: auto;
-            border-top: 1px solid var(--border);
-            padding-top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .scan-stat-row {
-            display: flex;
-            justify-content: space-between;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-        }
-
-        .scan-stat-row .lbl { color: var(--text-muted); }
-        .scan-stat-row .val { color: var(--text-bright); }
-        .scan-stat-row .val.scanning { color: var(--warning); }
-        .scan-stat-row .val.secured { color: var(--primary); }
-        .scan-stat-row .val.danger-count { color: var(--danger); font-weight: 600; }
-
-        .dashboard-screen {
-            background: #030305;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        .terminal-readout {
-            flex-grow: 1;
-            overflow-y: auto;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            line-height: 1.6;
-            color: #a9b1d6;
-            margin-bottom: 1.5rem;
-            padding-right: 10px;
-            max-height: 380px;
-            scroll-behavior: smooth;
-        }
-
-        .terminal-readout::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .terminal-readout::-webkit-scrollbar-thumb {
-            background: #1f1f2e;
-        }
-
-        .terminal-line {
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .terminal-line .prompt {
-            color: var(--secondary);
-            user-select: none;
-        }
-
-        .terminal-line .cmd {
-            color: var(--text-bright);
-        }
-
-        .terminal-line .log {
-            color: var(--text-main);
-        }
-
-        .terminal-line .warning { color: var(--warning); }
-        .terminal-line .danger { color: var(--danger); }
-        .terminal-line .success { color: var(--primary); }
-
-        .terminal-actions {
-            border-top: 1px solid var(--border);
-            padding-top: 1.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .terminal-action-status {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .status-indicator {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--primary);
-            box-shadow: 0 0 8px var(--primary);
-        }
-
-        .status-indicator.idle {
-            background: var(--text-muted);
-            box-shadow: none;
-        }
-
-        .status-indicator.working {
-            background: var(--warning);
-            box-shadow: 0 0 8px var(--warning);
-            animation: pulse-yellow 1s infinite;
-        }
-
-        /* Featured Research Card */
+        /* Research */
         .featured-research-card {
-            display: grid;
-            grid-template-columns: 45% 1fr;
-            border: 1px solid var(--border);
-            background: var(--bg-surface);
-            border-radius: var(--border-radius-lg);
-            overflow: hidden;
-            transition: var(--transition-normal);
+            display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: center;
+            background: var(--bg-surface); border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg); padding: 2.5rem;
         }
-
-        .featured-research-card:hover {
-            border-color: var(--border-glow);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 136, 0.05);
-            transform: translateY(-4px);
-        }
-
+        @media (max-width: 900px) { .featured-research-card { grid-template-columns: 1fr; } }
         .research-card-image {
-            background: linear-gradient(rgba(5,5,8,0.5), rgba(5,5,8,0.5)), url('./assets/images/llm-security-header.png') no-repeat center center;
-            background-size: cover;
-            min-height: 320px;
-            position: relative;
-        }
-
-        .research-card-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, rgba(3, 3, 5, 0) 60%, rgba(13, 13, 20, 1) 100%);
-        }
-
-        .research-card-content {
-            padding: 3rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .research-tag {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-        }
-
-        .research-card-content h3 {
-            font-size: 1.85rem;
-            margin-bottom: 1rem;
-            line-height: 1.3;
-        }
-
-        .research-card-content p {
-            color: var(--text-main);
-            margin-bottom: 2rem;
-            font-weight: 300;
-        }
-
-        .research-meta {
-            display: flex;
-            gap: 2rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: auto;
-            border-top: 1px solid var(--border);
-            padding-top: 1.5rem;
-        }
-
-        .research-meta span strong {
-            color: var(--text-bright);
-        }
-
-        /* Contact Form specific styles */
-        .contact-form {
-            background: var(--bg-surface);
+            height: 240px; border-radius: var(--border-radius-md);
+            background: linear-gradient(135deg, rgba(0,255,136,0.15), rgba(157,78,221,0.2)),
+                url('./assets/images/llm-security-header.png') center/cover no-repeat;
             border: 1px solid var(--border);
-            border-radius: var(--border-radius-lg);
-            padding: 3.5rem;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
+        .research-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--secondary); }
+        .research-card-content h3 { color: var(--text-bright); font-size: 1.4rem; margin: 0.7rem 0 0.8rem; }
+        .research-card-content p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
+        .research-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.2rem; font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono); }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-bottom: 2.5rem;
+        /* CTA */
+        .cta-band {
+            text-align: center; padding: 6rem 2rem;
+            background: radial-gradient(ellipse at 50% 120%, rgba(0,255,136,0.12), transparent 60%);
         }
+        .cta-band h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--text-bright); margin-bottom: 1rem; }
+        .cta-band p { color: var(--text-muted); max-width: 560px; margin: 0 auto 2.5rem; font-weight: 300; }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .form-group.full-width {
-            grid-column: span 2;
-        }
-
-        .form-group label {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-        }
-
-        .form-input {
-            background: rgba(3, 3, 5, 0.6);
-            border: 1px solid var(--border);
-            border-radius: var(--border-radius-sm);
-            padding: 1rem;
-            color: var(--text-bright);
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            transition: var(--transition-normal);
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(0, 255, 136, 0.02);
-            box-shadow: 0 0 10px rgba(0, 255, 136, 0.05);
-        }
-
-        select.form-input {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23828299' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 1.25rem;
-            padding-right: 3rem;
-        }
-
-        /* Pulse Animations */
-        @keyframes pulse-green {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.5); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 255, 136, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
-        }
-
-        @keyframes pulse-cyan {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.5); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 210, 255, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
-        }
-
-        @keyframes pulse-yellow {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.5); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 204, 0, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
-        }
-
-        @media (max-width: 992px) {
-            .featured-research-card {
-                grid-template-columns: 1fr;
-            }
-            .research-card-image {
-                min-height: 240px;
-            }
-            .research-card-image::after {
-                background: linear-gradient(to bottom, rgba(3, 3, 5, 0) 50%, rgba(13, 13, 20, 1) 100%);
-            }
-            .dashboard-layout {
-                grid-template-columns: 1fr;
-            }
-            .dashboard-sidebar {
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            .form-group.full-width {
-                grid-column: span 1;
-            }
-            .contact-form {
-                padding: 2rem;
-            }
-        }
+        /* Footer */
+        .footer { border-top: 1px solid var(--border); padding: 3rem 2rem; }
+        .footer-inner { max-width: 1150px; margin: 0 auto; display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+        .footer a { color: var(--text-muted); text-decoration: none; }
+        .footer a:hover { color: var(--primary); }
+        .footer .f-brand { display: flex; align-items: center; gap: 0.7rem; color: var(--text-bright); font-weight: 700; letter-spacing: 2px; }
+        .footer .f-brand img { width: 32px; height: 32px; border-radius: 6px; }
+        .footer-links { display: flex; gap: 1.6rem; flex-wrap: wrap; font-size: 0.9rem; }
+        .footer small { display: block; margin-top: 1.5rem; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.72rem; }
     </style>
 </head>
 <body>
 
-    <!-- Cyber Background Visuals -->
-    <div class="cyber-grid-bg"></div>
-    <div class="cyber-grid-radial"></div>
+<!-- ============ NAV ============ -->
+<nav class="nav">
+    <a href="/" class="nav-brand">
+        <img src="./assets/images/cypherly-logo.png" alt="Cypherly Labs logo">
+        <span>CYPHERLY<em>LABS</em></span>
+    </a>
+    <div class="nav-links">
+        <a href="#sentinel">Sentinel · EASM</a>
+        <a href="#jupiter">Jupiter · Red Team</a>
+        <a href="#research">Research</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="mailto:social@cypherly.co" class="nav-cta">Talk to us</a>
+    </div>
+</nav>
 
-    <!-- Navigation Header -->
-    <nav class="navbar" id="navbar">
-        <div class="navbar-container">
-            <a href="./index.html" class="navbar-logo">
-                <img src="./assets/images/cypherly-logo.png" alt="Cypherly Labs Logo">
-                <span>CYPHERLY LABS</span>
-            </a>
-            <ul class="navbar-links">
-                <li><a href="#services">Capabilities</a></li>
-                <li><a href="#agent">AI Agent Scanner</a></li>
-                <li><a href="./blog.html">Research Lab</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
-            <button class="navbar-cta" onclick="document.getElementById('agent').scrollIntoView();">LAUNCH AGENT</button>
+<!-- ============ HERO ============ -->
+<header class="hero">
+    <canvas id="hero-canvas" class="hero-canvas"></canvas>
+    <div class="hero-inner">
+        <div>
+            <div class="hero-tag">Autonomous offensive security</div>
+            <h1>Your attack surface,<br><span class="grad">mapped. Proven. Monitored.</span></h1>
+            <p class="lead">
+                Sentinel maps every asset your company exposes to the internet — and finds the
+                weakest links in it. Jupiter, our red team agent, then proves what is actually
+                exploitable on your web apps. No half-truths, no scanner noise. Evidence, or it
+                didn't happen.
+            </p>
+            <div class="hero-actions">
+                <a href="#sentinel" class="btn-primary">See what Sentinel does</a>
+                <a href="./pricing.html" class="btn-ghost">Pricing →</a>
+            </div>
         </div>
-    </nav>
+        <div class="hero-terminal">
+            <div class="term-bar">
+                <span class="term-dot" style="background:#ff5f57"></span>
+                <span class="term-dot" style="background:#febc2e"></span>
+                <span class="term-dot" style="background:#28c840"></span>
+                <span class="term-title">SENTINEL · LIVE CAMPAIGN</span>
+            </div>
+            <div class="term-body" id="hero-terminal-body"></div>
+        </div>
+    </div>
+</header>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <canvas class="hero-canvas" id="matrix-canvas"></canvas>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-tag">Active Scan // Protocol Aegis</div>
-                <h1>Securing the <br><span class="text-gradient-cyber">Autonomous Frontier</span></h1>
+<!-- ============ STATS ============ -->
+<div class="stats-bar">
+    <div class="stats-grid">
+        <div class="stat-item"><h3>205</h3><p>domains mapped in one live campaign</p></div>
+        <div class="stat-item"><h3>1,100+</h3><p>findings triaged &amp; verified</p></div>
+        <div class="stat-item"><h3>0</h3><p>CDN false positives in final reports</p></div>
+        <div class="stat-item"><h3>24/7</h3><p>continuous attack surface monitoring</p></div>
+    </div>
+</div>
+
+<!-- ============ SENTINEL ============ -->
+<section class="section" id="sentinel">
+    <div class="container">
+        <div class="section-header">
+            <span class="tag">Sentinel — External Attack Surface Management</span>
+            <h2>Know your weakest links<br>before an attacker does</h2>
+            <p>
+                Sentinel continuously discovers, inspects and scores everything your company
+                exposes to the internet — the assets you know about and the ones you forgot.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛰️</div>
+                <h3>Autonomous asset discovery</h3>
+                <p>Give it a company name. Sentinel sweeps domains, subdomains, live hosts, forgotten dev and UAT estates, mail servers and admin portals — then keeps sweeping.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Protocol-level verification</h3>
+                <p>Every claimed exposure is confirmed with the service's real protocol — no phantom "open ports" invented by CDN edges. Raw scans are kept for audit; only verified evidence is scored.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧭</div>
+                <h3>Browser agent recon</h3>
+                <p>A browser agent visits each site, reads robots and sitemaps, walks the pages, and reads the JavaScript — mapping exposed APIs, endpoints and login surfaces the way an attacker would.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🕸️</div>
+                <h3>Live attack-surface graph</h3>
+                <p>Domains, providers, services and security evidence rendered as one connected graph — filter by risk, asset type or provider and see exactly how things connect.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Evidence-based risk scoring</h3>
+                <p>Every finding carries its evidence: the request, the response, the screenshot. Risk priority is ranked on confirmed exposures, not guesses.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Continuous monitoring</h3>
+                <p>Attack surfaces change daily — new subdomains, new staging servers, new leaks. Sentinel re-inspects on a schedule and tells you what changed and when.</p>
+            </div>
+        </div>
+
+        <div class="shot-duo">
+            <figure class="shot-frame" style="margin-top:3.5rem">
+                <img src="./assets/images/sentinel-overview.png" alt="Sentinel overview — start a scan from a domain and see verified exposures">
+                <figcaption class="shot-caption"><span><b>Sentinel Workspace</b> — start a scan with a domain, watch verified exposures accumulate</span><span>overview · live UI</span></figcaption>
+            </figure>
+            <figure class="shot-frame" style="margin-top:3.5rem">
+                <img src="./assets/images/sentinel-graph.png" alt="Sentinel attack surface graph — hosts, providers and findings connected">
+                <figcaption class="shot-caption"><span><b>Attack-surface graph</b> — hosts, providers and findings, connected by observed relationships</span><span>asset graph · live UI</span></figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- ============ JUPITER ============ -->
+<section class="section" id="jupiter" style="background: radial-gradient(circle at 80% 20%, rgba(255,51,102,0.05), transparent 50%);">
+    <div class="container">
+        <div class="section-header">
+            <span class="jupiter-badge">⬢ Jupiter — Red Team Agent</span>
+            <h2>An agent that proves<br>your web app is — or isn't — safe</h2>
+            <p>
+                Sentinel tells you what you expose. Jupiter finds out what an attacker could actually
+                do with it. It autonomously pentests your web applications and validates every
+                finding with working evidence before it ever reaches your report.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <h3>Validates, not guesses</h3>
+                <p>Scanner claims are cheap. Jupiter probes each finding hands-on and returns a verdict: exploited, confirmed, or refuted — with the proof attached.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Walks your app like an attacker</h3>
+                <p>It crawls, reads the JavaScript, maps API endpoints, tests auth boundaries and hunts for the exposed endpooints everyone else ships and forgets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>Chains what matters</h3>
+                <p>Low issues that combine into a breach path get chained and escalated. Noise that leads nowhere gets dropped. You see the attack paths, not a CVSS dump.</p>
+            </div>
+        </div>
+
+        <div class="jupiter-panel">
+            <div class="term-bar">
+                <span class="term-dot" style="background:#ff5f57"></span>
+                <span class="term-dot" style="background:#febc2e"></span>
+                <span class="term-dot" style="background:#28c840"></span>
+                <span class="term-title">JUPITER · RED TEAM AGENT</span>
+            </div>
+            <div class="term-body" id="jupiter-terminal-body"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="section" id="research">
+    <div class="container">
+        <div class="section-header">
+            <span class="tag">Security Advisory Publications</span>
+            <h2>Research from the frontier</h2>
+            <p>Our agents and researchers publish what they break — from AI infrastructure to software supply chains.</p>
+        </div>
+
+        <div class="featured-research-card">
+            <div class="research-card-image"></div>
+            <div class="research-card-content">
+                <span class="research-tag">Vulnerability Research // LLM Infrastructure</span>
+                <h3>The Untold Story: Why Open Source AI is More Dangerous Than You Think</h3>
                 <p>
-                    Deep research. Automated auditing. Cypherly Labs develops proprietary AI agents designed to discover, dissect, and neutralize structural security vulnerabilities across LLM infrastructure, open-source packages, and enterprise software layers.
+                    Our research team demonstrates how an architectural End-of-Sequence (EOS) token
+                    collision in TinyLlama-1.1B allows attackers to bypass core safety alignment,
+                    spoof admin accounts, and leak private system instructions.
                 </p>
-                <div class="hero-actions">
-                    <button class="btn-cyber" onclick="document.getElementById('agent').scrollIntoView();">
-                        Try AI Agent Scanner
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </button>
-                    <a href="./blog.html" class="btn-cyber-outline">
-                        Read Our Research
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Stats Bar -->
-    <section class="stats-bar">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <h3>0-Day</h3>
-                    <p>Vulnerabilities Discovered</p>
-                </div>
-                <div class="stat-item">
-                    <h3>100%</h3>
-                    <p>Automated Exploits</p>
-                </div>
-                <div class="stat-item">
-                    <h3>&lt;5m</h3>
-                    <p>LLM Token Scan Rate</p>
-                </div>
-                <div class="stat-item">
-                    <h3>24/7</h3>
-                    <p>Agent-Led Monitoring</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Core Capabilities -->
-    <section class="section" id="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="tag">Security Abstractions</span>
-                <h2>Continuous Vulnerability Audits</h2>
-                <p>Our autonomous research vectors target modern infrastructure vulnerabilities at speed, mapping exploits below the linguistic layer.</p>
-            </div>
-            
-            <div class="grid-3">
-                <div class="cyber-card">
-                    <h3 style="margin-bottom: 1rem; font-size: 1.25rem;">LLM Infrastructure Testing</h3>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0;">
-                        Deep evaluation of inference engines and chat tokenizers. We expose GGUF metadata leakage, context windows overflow, and raw control-token injection vulnerabilities.
-                    </p>
-                </div>
-                <div class="cyber-card">
-                    <h3 style="margin-bottom: 1rem; font-size: 1.25rem;">Open Source Repository Auditing</h3>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0;">
-                        Automated package scanning looking for compromised dependency networks, backdoored commits, security anomalies, and architectural logic bugs in active runtimes.
-                    </p>
-                </div>
-                <div class="cyber-card">
-                    <h3 style="margin-bottom: 1rem; font-size: 1.25rem;">Affiliated Threat Assessment</h3>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0;">
-                        Continuous external security maps of partner systems, supply chain APIs, and integrations to preemptively detect zero-day vulnerability cascades.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Agent Interactive Showcase -->
-    <section class="section agent-showcase" id="agent">
-        <div class="container">
-            <div class="section-header">
-                <span class="tag">Proprietary Engine</span>
-                <h2>Meet Agent Aegis</h2>
-                <p>Click below to activate our AI agent and observe how it dissects code, tokenizes parameters, and generates cryptographic exploit chains in real-time.</p>
-            </div>
-
-            <!-- Terminal Mock Dashboard -->
-            <div class="dashboard-container">
-                <div class="dashboard-header">
-                    <div class="dashboard-identity">
-                        <div class="dashboard-dot" id="dashboard-dot"></div>
-                        <div class="dashboard-title">CYPHERLY_LABS // AGENT: AEGIS_v1.4</div>
-                    </div>
-                    <div class="dashboard-meta">
-                        <span>Status: <strong id="meta-status">READY</strong></span>
-                        <span>Vulnerabilities Found: <strong id="meta-vulns" style="color: var(--danger);">0</strong></span>
-                    </div>
-                </div>
-                
-                <div class="dashboard-layout">
-                    <div class="dashboard-sidebar">
-                        <span class="sidebar-heading">Select Vulnerability Vector</span>
-                        <button class="scan-trigger-btn active" id="btn-scan-llm" onclick="triggerScan('llm')">
-                            <span>LLM Chat Pipeline</span>
-                            <span class="icon">→</span>
-                        </button>
-                        <button class="scan-trigger-btn" id="btn-scan-repo" onclick="triggerScan('repo')">
-                            <span>Open Source Package</span>
-                            <span class="icon">→</span>
-                        </button>
-                        <button class="scan-trigger-btn" id="btn-scan-network" onclick="triggerScan('network')">
-                            <span>Affiliated API Layer</span>
-                            <span class="icon">→</span>
-                        </button>
-                        
-                        <div class="scan-stats">
-                            <div class="scan-stat-row">
-                                <span class="lbl">Agent Node</span>
-                                <span class="val">AEGIS-NODE-03</span>
-                            </div>
-                            <div class="scan-stat-row">
-                                <span class="lbl">Engine Health</span>
-                                <span class="val secured">99.8%</span>
-                            </div>
-                            <div class="scan-stat-row">
-                                <span class="lbl">Last Finding</span>
-                                <span class="val danger-count" id="scan-last-finding">NONE</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="dashboard-screen">
-                        <div class="terminal-readout" id="terminal-readout">
-                            <div class="terminal-line">
-                                <span class="prompt">&gt;</span>
-                                <span class="cmd">aegis --initialize --mode=interactive</span>
-                            </div>
-                            <div class="terminal-line">
-                                <span class="log">[SYSTEM] Aegis agent kernel initialized successfully.</span>
-                            </div>
-                            <div class="terminal-line">
-                                <span class="log">[SYSTEM] System is idle. Select a vulnerability vector in the left panel to execute an active exploit sweep.</span>
-                            </div>
-                        </div>
-                        
-                        <div class="terminal-actions">
-                            <div class="terminal-action-status">
-                                <div class="status-indicator" id="status-indicator"></div>
-                                <span id="status-text">System Active - Idle</span>
-                            </div>
-                            <button class="btn-cyber" style="padding: 0.5rem 1.25rem; font-size: 0.8rem; font-family: var(--font-mono);" id="btn-abort" disabled onclick="abortScan()">
-                                ABORT SCAN
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Research Section -->
-    <section class="section" id="research">
-        <div class="container">
-            <div class="section-header">
-                <span class="tag">Security Advisory Publications</span>
-                <h2>Recent Zero-Day Publications</h2>
-                <p>Read about our discoveries from the frontier of AI infrastructure and software supply chains.</p>
-            </div>
-
-            <div class="featured-research-card">
-                <div class="research-card-image"></div>
-                <div class="research-card-content">
-                    <span class="research-tag">Vulnerability Research // LLM Infrastructure</span>
-                    <h3>The Untold Story: Why Open Source AI is More Dangerous Than You Think</h3>
-                    <p>
-                        Our research team demonstrates how an architectural End-of-Sequence (EOS) token collision in TinyLlama-1.1B allows attackers to bypass core safety alignment, spoof admin accounts, and leak private system instructions.
-                    </p>
-                    <a href="./blog/the-untold-story-why-open-source-ai-is-more-dangerous-than-you-think.html" class="btn-cyber" style="align-self: flex-start; margin-top: 1rem;">
-                        Read Full Report
-                    </a>
-                    <div class="research-meta">
-                        <span><strong>Date:</strong> May 14, 2026</span>
-                        <span><strong>Risk:</strong> <strong style="color: var(--danger);">High (CVSS 8.2)</strong></span>
-                        <span><strong>Target:</strong> TinyLlama Inference Pipeline</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div style="text-align: center; margin-top: 4rem;">
-                <a href="./blog.html" class="btn-cyber-outline">
-                    Explore Research Library
+                <a href="./blog/the-untold-story-why-open-source-ai-is-more-dangerous-than-you-think.html" class="btn-primary" style="align-self:flex-start;margin-top:1.2rem;font-size:0.95rem;padding:0.75rem 1.6rem;">
+                    Read full report
                 </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Mission Section -->
-    <section class="section" id="about" style="background: radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.02), transparent 40%);">
-        <div class="container">
-            <div class="grid-2">
-                <div>
-                    <span class="tag" style="font-family: var(--font-mono); color: var(--primary); letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1rem; display: block;">Our Mission</span>
-                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; line-height: 1.2;">Securing the Future of <span class="text-gradient-green">Agentic Autonomy</span></h2>
-                    <p style="margin-bottom: 1.5rem; font-weight: 300; font-size: 1.05rem;">
-                        At Cypherly Labs, we believe that agentic autonomy will define the next decade of technology. However, when software acts independently, standard code reviews fail. We specialize in mapping out complex logical errors, data-control plane collusions, and system overrides that occur at runtime.
-                    </p>
-                    <p style="font-weight: 300; font-size: 1.05rem;">
-                        By training our proprietary security agents on zero-day vectors, we protect autonomous models and connected APIs before threat actors can weaponize them.
-                    </p>
-                </div>
-                <div style="position: relative;">
-                    <div class="cyber-card" style="border-left: 3px solid var(--secondary);">
-                        <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Labs Credentials</h3>
-                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
-                            <li style="display: flex; gap: 15px; font-size: 0.95rem;">
-                                <strong style="color: var(--text-bright); font-family: var(--font-mono); min-width: 40px;">[01]</strong>
-                                <span>Advanced advisory certifications and compliance verification for connected platforms.</span>
-                            </li>
-                            <li style="display: flex; gap: 15px; font-size: 0.95rem;">
-                                <strong style="color: var(--text-bright); font-family: var(--font-mono); min-width: 40px;">[02]</strong>
-                                <span>Core contributors to the hardening of leading open-source local inference engines.</span>
-                            </li>
-                            <li style="display: flex; gap: 15px; font-size: 0.95rem;">
-                                <strong style="color: var(--text-bright); font-family: var(--font-mono); min-width: 40px;">[03]</strong>
-                                <span>Proprietary model assessment matrices aligned with modern OWASP top 10 for LLM deployments.</span>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="research-meta">
+                    <span><strong>Date:</strong> May 14, 2026</span>
+                    <span><strong>Risk:</strong> <span style="color:var(--danger)">High (CVSS 8.2)</span></span>
+                    <span><strong>Target:</strong> TinyLlama inference pipeline</span>
                 </div>
             </div>
         </div>
-    </section>
 
-
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-logo">
-                <img src="./assets/images/cypherly-logo.png" alt="Cypherly Labs Logo">
-                <span>CYPHERLY LABS</span>
-            </div>
-            <p>&copy; 2026 Cypherly Labs. All Rights Reserved. // Advanced Security Research Division</p>
-            <div class="footer-meta">
-                SYSTEM_NODE: ACTIVE
-            </div>
+        <div style="text-align:center;margin-top:3rem;">
+            <a href="./blog.html" class="btn-ghost">Explore the research library →</a>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <!-- Interactive script loader -->
-    <script src="./js/main.js"></script>
+<!-- ============ CTA ============ -->
+<section class="cta-band">
+    <h2>See what your company<br>exposes to the internet</h2>
+    <p>Tell us your domain. Sentinel maps it, Jupiter proves it. You get the evidence.</p>
+    <div class="hero-actions" style="justify-content:center">
+        <a href="mailto:social@cypherly.co?subject=Attack%20surface%20review" class="btn-primary">Get in touch — social@cypherly.co</a>
+        <a href="./pricing.html" class="btn-ghost">View pricing</a>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="f-brand"><img src="./assets/images/cypherly-logo.png" alt="Cypherly Labs"> CYPHERLY LABS</div>
+        <div class="footer-links">
+            <a href="#sentinel">Sentinel</a>
+            <a href="#jupiter">Jupiter</a>
+            <a href="#research">Research</a>
+            <a href="./pricing.html">Pricing</a>
+            <a href="mailto:social@cypherly.co">social@cypherly.co</a>
+        </div>
+    </div>
+    <div class="footer-inner" style="margin-top:2rem">
+        <small>© 2026 Cypherly Labs. Autonomous offensive security.</small>
+    </div>
+</footer>
+
+<script>
+/* ---------- Hero particle canvas ---------- */
+(function(){
+    const c = document.getElementById('hero-canvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    let w, h, nodes;
+    function init(){
+        w = c.width = c.offsetWidth; h = c.height = c.offsetHeight;
+        const n = Math.min(90, Math.floor(w*h/22000));
+        nodes = Array.from({length:n}, () => ({
+            x: Math.random()*w, y: Math.random()*h,
+            vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4
+        }));
+    }
+    function tick(){
+        ctx.clearRect(0,0,w,h);
+        for (const p of nodes){
+            p.x += p.vx; p.y += p.vy;
+            if (p.x<0||p.x>w) p.vx*=-1;
+            if (p.y<0||p.y>h) p.vy*=-1;
+        }
+        for (let i=0;i<nodes.length;i++){
+            for (let j=i+1;j<nodes.length;j++){
+                const a=nodes[i], b=nodes[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+                if (d<140){
+                    ctx.strokeStyle = `rgba(0,255,136,${(1-d/140)*0.14})`;
+                    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+                }
+            }
+        }
+        ctx.fillStyle = 'rgba(0,255,136,0.5)';
+        for (const p of nodes){ ctx.beginPath(); ctx.arc(p.x,p.y,1.4,0,7); ctx.fill(); }
+        requestAnimationFrame(tick);
+    }
+    init(); tick(); addEventListener('resize', init);
+})();
+
+/* ---------- Terminal typewriter ---------- */
+function typewriter(el, lines, speed){
+    let li = 0, ci = 0;
+    const spans = lines.map(l => {
+        const s = document.createElement('div');
+        s.className = l.cls || '';
+        el.appendChild(s);
+        return s;
+    });
+    (function step(){
+        if (li >= lines.length) return;
+        const text = lines[li].text;
+        spans[li].innerHTML = text.slice(0, ci) + '<span class="cursor"></span>';
+        if (ci < text.length){
+            ci += 1 + Math.floor(Math.random()*3);
+            setTimeout(step, speed);
+        } else {
+            spans[li].textContent = text;
+            li++; ci = 0;
+            setTimeout(step, 220);
+        }
+    })();
+}
+
+typewriter(document.getElementById('hero-terminal-body'), [
+    {text:'$ sentinel scan --target acme-corp.com --continuous', cls:'t-dim'},
+    {text:'[✓] discovery sweep ............ 205 domains, 52 live hosts'},
+    {text:'[✓] browser agent ............. reading JS bundles · 118 endpoints mapped'},
+    {text:'[✓] protocol verification ..... every claimed port re-proven'},
+    {text:'[!] CDN edge artifacts filtered: 6 (imperva · cloudflare)', cls:'t-warn'},
+    {text:'[✓] verified exposures ........ 34  (3 critical, 9 high)', cls:'t-ok'},
+    {text:'[→] weakest links queued for Jupiter validation…', cls:'t-ok'},
+    {text:'$ jupiter validate --scope verified', cls:'t-dim'},
+    {text:'[✓] admin portal auth bypass  EXPLOITED · evidence attached', cls:'t-crit'},
+    {text:'[✓] exposed staging API       CONFIRMED · data readable', cls:'t-crit'},
+    {text:'[✓] report ready ............. attack paths, ranked', cls:'t-ok'},
+], 14);
+
+typewriter(document.getElementById('jupiter-terminal-body'), [
+    {text:'$ jupiter run --app https://app.target.com --auth given', cls:'t-dim'},
+    {text:'[*] mapping app ............. 47 routes · 12 API endpoints · 3 roles'},
+    {text:'[*] reading JavaScript ...... extracting fetch()/axios calls'},
+    {text:'[*] probing endpoints ....... IDOR · authz · injection · SSRF'},
+    {text:'', cls:''},
+    {text:'▸ finding #1  /api/v2/invoices?user_id=', cls:'t-dim'},
+    {text:'  [!] user_id=1042 returns another tenant\'s invoice', cls:'t-warn'},
+    {text:'  [✓] VERIFIED — cross-tenant data access (IDOR). POC saved.', cls:'t-crit'},
+    {text:'', cls:''},
+    {text:'▸ finding #2  /admin console behind 403', cls:'t-dim'},
+    {text:'  [✗] auth boundary holds — reverted, no side effects', cls:'t-ok'},
+    {text:'', cls:''},
+    {text:'[✓] engagement complete: 4 verified · 3 refuted · 1 chained', cls:'t-ok'},
+    {text:'[✓] every verdict carries request + response evidence', cls:'t-ok'},
+], 14);
+</script>
 </body>
 </html>
