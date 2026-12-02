@@ -182,7 +182,13 @@
         .footer small { display: block; margin-top: 1.4rem; color: #6a7186; font-family: 'Fira Code', monospace; font-size: 0.7rem; }
         .f-brand { display: flex; align-items: center; gap: 0.6rem; color: #fff; font-weight: 700; font-family: 'Outfit'; letter-spacing: 0.5px; }
         .f-brand img { width: 30px; height: 30px; border-radius: 6px; }
-    </style>
+    .partner-strip { padding: 0 0 3.4rem; }
+.partner-strip .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+.partner-strip p { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6b7285; margin: 0; }
+.partner-logos { display: flex; align-items: center; gap: 3.2rem; flex-wrap: wrap; justify-content: center; }
+.partner-logos img { height: 34px; width: auto; opacity: 0.75; transition: opacity .2s; }
+.partner-logos img:hover { opacity: 1; }
+</style>
 </head>
 <body>
 
@@ -231,6 +237,18 @@
             <img src="./assets/images/sentinel-overview.png" alt="Sentinel workspace — start a scan with a domain and watch verified exposures accumulate">
             <figcaption><span><b>Sentinel workspace</b> — start a scan with a domain, verified exposures accumulate as evidence records</span><span>demo data · demo-corp.com</span></figcaption>
         </figure>
+    </div>
+</section>
+
+<!-- ============ PARTNER STRIP ============ -->
+<section class="partner-strip" aria-label="Platforms and partners">
+    <div class="wrap">
+        <p>Securing estates running on</p>
+        <div class="partner-logos">
+            <img src="./assets/aws.svg" alt="Amazon Web Services">
+            <img src="./assets/google-cloud.svg" alt="Google Cloud">
+            <img src="./assets/sunway-white.png" alt="Sunway">
+        </div>
     </div>
 </section>
 
