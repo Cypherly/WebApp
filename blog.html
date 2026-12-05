@@ -8,13 +8,14 @@
     
     <!-- Theme & Global Styles -->
     <link rel="stylesheet" href="./css/theme.css">
+    <script src="./js/navigation.js" defer></script>
     
     <!-- Custom styling for Blog Archive -->
     <style>
         .archive-hero {
-            padding: 8rem 0 4rem;
+            padding: 6rem 0 3rem;
             border-bottom: 1px solid var(--border);
-            background: linear-gradient(180deg, rgba(3,3,5,1) 0%, rgba(13,13,20,0.2) 100%);
+            background: transparent;
             position: relative;
         }
 
@@ -22,141 +23,43 @@
             max-width: 800px;
         }
 
-        .archive-tag {
-            font-family: var(--font-mono);
-            color: var(--primary);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 1rem;
-            display: block;
-        }
 
-        .archive-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2.5rem;
-            margin-top: 4rem;
-        }
-
-        .archive-grid .cyber-card {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .post-card-meta {
-            display: flex;
-            gap: 1.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 1.25rem;
-        }
-
-        .post-card-meta span strong {
-            color: var(--text-bright);
-        }
-
-        .post-card-title {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            line-height: 1.3;
-        }
-
-        .post-card-excerpt {
-            color: var(--text-main);
-            font-size: 0.95rem;
-            font-weight: 300;
-            margin-bottom: 2rem;
-            flex-grow: 1;
-        }
-
-        .post-card-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--primary);
-            transition: var(--transition-fast);
-            align-self: flex-start;
-        }
-
-        .post-card-action:hover {
-            color: var(--text-bright);
-            transform: translateX(4px);
-        }
-
-        .post-card-badge {
-            align-self: flex-start;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: var(--border-radius-sm);
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-        }
-
-        .post-card-badge.high {
-            background: rgba(255, 51, 102, 0.1);
-            color: var(--danger);
-            border: 1px solid rgba(255, 51, 102, 0.2);
-        }
-
-        .post-card-badge.critical {
-            background: rgba(157, 78, 221, 0.15);
-            color: var(--accent);
-            border: 1px solid rgba(157, 78, 221, 0.3);
-        }
-
-        .post-card-badge.disclosure {
-            background: rgba(255, 204, 0, 0.1);
-            color: var(--warning);
-            border: 1px solid rgba(255, 204, 0, 0.2);
-        }
 
         /* Large Featured Card */
-        .featured-post-container {
-            margin-bottom: 4rem;
-        }
+        .featured-post-container { margin-bottom: 0; }
 
         .featured-research-card {
             display: grid;
-            grid-template-columns: 45% 1fr;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
             border: 1px solid var(--border);
+            border-radius: var(--border-radius-md);
             background: var(--bg-surface);
-            border-radius: var(--border-radius-lg);
             overflow: hidden;
-            transition: var(--transition-normal);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            transition: border-color var(--transition-fast);
         }
 
         .featured-research-card:hover {
             border-color: var(--border-glow);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 136, 0.05);
-            transform: translateY(-4px);
         }
 
         .research-card-image {
-            background: linear-gradient(rgba(5,5,8,0.5), rgba(5,5,8,0.5)), url('./assets/images/llm-security-header.png') no-repeat center center;
-            background-size: cover;
-            min-height: 350px;
             position: relative;
+            min-height: 350px;
+            overflow: hidden;
+            background: var(--bg-surface-solid);
         }
 
-        .research-card-image::after {
-            content: '';
+        .research-card-image img {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to right, rgba(3, 3, 5, 0) 60%, rgba(13, 13, 20, 1) 100%);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
+
         .research-card-content {
-            padding: 3.5rem;
+            padding: 2.5rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -171,7 +74,7 @@
             margin-bottom: 1.25rem;
         }
 
-        .research-card-content h3 {
+        .research-card-content h2 {
             font-size: 2rem;
             margin-bottom: 1rem;
             line-height: 1.3;
@@ -185,13 +88,14 @@
 
         .research-meta {
             display: flex;
-            gap: 2rem;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
             font-family: var(--font-mono);
             font-size: 0.75rem;
             color: var(--text-muted);
             margin-top: auto;
             border-top: 1px solid var(--border);
-            padding-top: 1.5rem;
+            padding-top: 1.25rem;
         }
 
         .research-meta span strong {
@@ -205,47 +109,43 @@
             .research-card-image {
                 min-height: 250px;
             }
-            .research-card-image::after {
-                background: linear-gradient(to bottom, rgba(3, 3, 5, 0) 50%, rgba(13, 13, 20, 1) 100%);
-            }
-            .archive-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
+            .research-card-content { padding: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Cyber Background Visuals -->
-    <div class="cyber-grid-bg"></div>
-    <div class="cyber-grid-radial"></div>
-
     <!-- Navigation Header -->
-    <nav class="navbar" id="navbar">
+<a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="navbar" id="navbar" aria-label="Primary navigation" data-open="false">
         <div class="navbar-container">
             <a href="./index.html" class="navbar-logo">
-                <img src="./assets/images/cypherly-logo.png" alt="Cypherly Labs Logo">
+                <img src="./assets/images/cypherly-logo.png" alt="Cypherly Labs logo">
                 <span>CYPHERLY LABS</span>
             </a>
-            <ul class="navbar-links">
-                <li><a href="./index.html#services">Capabilities</a></li>
-                <li><a href="./index.html#agent">AI Agent Scanner</a></li>
-                <li><a href="./blog.html" style="color: var(--primary);">Research Lab</a></li>
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="research-navigation" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <ul class="navbar-links" id="research-navigation">
+                <li><a href="./index.html#platform">Capabilities</a></li>
+                <li><a href="./index.html#jupiter">AI Agent Scanner</a></li>
+                <li><a href="./blog.html" aria-current="page" style="color: var(--primary);">Research Lab</a></li>
                 <li><a href="./index.html#about">About</a></li>
+                <li class="nav-cta"><button class="navbar-cta" type="button" onclick="location.href='./index.html#jupiter'">LAUNCH AGENT</button></li>
             </ul>
-            <button class="navbar-cta" onclick="location.href='./index.html#agent'">LAUNCH AGENT</button>
         </div>
     </nav>
+
+<main id="main-content">
 
     <!-- Archive Hero -->
     <section class="archive-hero">
         <div class="container">
             <div class="archive-hero-content">
-                <span class="archive-tag">Research & Intel Publications</span>
-                <h1 style="font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 1.5rem;">Cypherly Security <span class="text-gradient-cyber">Research Lab</span></h1>
+                <h1 style="font-size: clamp(2.25rem, 4.5vw, 3.25rem); line-height: 1.1; margin-bottom: 1.25rem;">Cypherly Security Research Lab</h1>
                 <p style="font-size: 1.15rem; font-weight: 300; line-height: 1.7; color: var(--text-main); margin-bottom: 0;">
-                    Uncovering high-impact zero-day vectors, logic layer collisons, and model dependency compromises across autonomous agents and cloud interfaces.
+                    Uncovering high-impact zero-day vectors, logic layer collisions, and model dependency compromises across autonomous agents and cloud interfaces.
                 </p>
             </div>
         </div>
@@ -257,19 +157,17 @@
             
             <!-- Featured Publication -->
             <div class="featured-post-container">
-                <h2 style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Featured Zero-Day</h2>
                 
                 <div class="featured-research-card">
-                    <div class="research-card-image"></div>
+                    <div class="research-card-image"><img src="./assets/images/llm-security-header.png" alt="Illustration for the featured TinyLlama security report" loading="lazy" decoding="async"></div>
                     <div class="research-card-content">
-                        <span class="research-tag">Vulnerability Research // LLM Infrastructure</span>
-                        <h3>The Untold Story: Why Open Source AI is More Dangerous Than You Think</h3>
+                        <span class="research-tag">LLM infrastructure security research</span>
+                        <h2>The Untold Story: Why Open Source AI is More Dangerous Than You Think</h2>
                         <p>
                             An in-depth security analysis detailing EOS Token Collision in the GGUF inference envelope. We demonstrate how naive chat template parsing permits full context hijacking and guardrail overrides on TinyLlama weights.
                         </p>
                         <a href="./blog/the-untold-story-why-open-source-ai-is-more-dangerous-than-you-think.html" class="btn-cyber" style="align-self: flex-start; margin-top: 1rem;">
                             Read Full Report
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </a>
                         <div class="research-meta">
                             <span><strong>Date:</strong> May 14, 2026</span>
@@ -285,6 +183,8 @@
         </div>
     </section>
 
+</main>
+
     <!-- Footer -->
     <footer>
         <div class="footer-container">
@@ -292,23 +192,9 @@
                 <img src="./assets/images/cypherly-logo.png" alt="Cypherly Labs Logo">
                 <span>CYPHERLY LABS</span>
             </div>
-            <p>&copy; 2026 Cypherly Labs. All Rights Reserved. // Advanced Security Research Division</p>
-            <div class="footer-meta">
-                SYSTEM_NODE: ACTIVE
-            </div>
+            <p>&copy; 2026 Cypherly Labs. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Interactive navigation scroll script -->
-    <script>
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-    </script>
 </body>
 </html>

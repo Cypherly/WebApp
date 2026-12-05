@@ -8,6 +8,7 @@
     
     <!-- Theme & Global Styles -->
     <link rel="stylesheet" href="../css/theme.css">
+    <script src="../js/navigation.js" defer></script>
     
     <!-- Mermaid JS for Diagrams -->
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -78,67 +79,43 @@
         }
 
         .abstract {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            padding: 2.5rem;
-            border-radius: var(--border-radius-md);
-            margin-bottom: 5rem;
-            position: relative;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            max-width: 760px;
+            padding: 0 0 2rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border);
         }
 
         .abstract h2 {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border: none;
-            padding-left: 0;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--text-bright);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
         }
 
-        .abstract h2::before {
-            display: none !important;
-        }
 
         .abstract p {
-            font-size: 1.1rem;
-            color: var(--text-bright);
-            font-weight: 300;
-            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            font-weight: 400;
             margin-bottom: 0;
             line-height: 1.7;
         }
 
-        .blog-container section {
-            margin-bottom: 5rem;
-        }
+        .blog-container section { margin-bottom: 3.5rem; }
 
         .blog-container h2 {
-            font-size: 2rem;
+            font-size: 1.7rem;
             color: var(--text-bright);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: baseline;
-            gap: 15px;
-        }
-
-        .blog-container h2::before {
-            content: '§';
-            font-family: var(--font-mono);
-            color: var(--primary);
-            font-size: 1.25rem;
+            margin-bottom: 1.1rem;
+            line-height: 1.2;
         }
 
         .blog-container h3 {
-            font-size: 1.35rem;
+            font-size: 1.2rem;
             color: var(--text-bright);
-            margin: 3rem 0 1.5rem;
+            margin: 2rem 0 0.75rem;
             font-weight: 600;
-            border-left: 3px solid var(--primary);
-            padding-left: 1.25rem;
         }
 
         .blog-container p {
@@ -238,32 +215,35 @@
 <body>
 
     <!-- Cyber Background Visuals -->
-    <div class="cyber-grid-bg"></div>
-    <div class="cyber-grid-radial"></div>
 
     <!-- Navigation Header -->
-    <nav class="navbar" id="navbar">
+<a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="navbar" id="navbar" aria-label="Primary navigation" data-open="false">
         <div class="navbar-container">
             <a href="../index.html" class="navbar-logo">
-                <img src="../assets/images/cypherly-logo.png" alt="Cypherly Labs Logo">
+                <img src="../assets/images/cypherly-logo.png" alt="Cypherly Labs logo">
                 <span>CYPHERLY LABS</span>
             </a>
-            <ul class="navbar-links">
-                <li><a href="../index.html#services">Capabilities</a></li>
-                <li><a href="../index.html#agent">AI Agent Scanner</a></li>
-                <li><a href="../blog.html" style="color: var(--primary);">Research Lab</a></li>
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="article-navigation" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <ul class="navbar-links" id="article-navigation">
+                <li><a href="../index.html#platform">Capabilities</a></li>
+                <li><a href="../index.html#jupiter">AI Agent Scanner</a></li>
+                <li><a href="../blog.html">Research Lab</a></li>
                 <li><a href="../index.html#about">About</a></li>
+                <li class="nav-cta"><button class="navbar-cta" type="button" onclick="location.href='../index.html#jupiter'">LAUNCH AGENT</button></li>
             </ul>
-            <button class="navbar-cta" onclick="location.href='../index.html#agent'">LAUNCH AGENT</button>
         </div>
     </nav>
 
     <!-- Header Banner -->
     <header class="header-visual">
         <div class="header-content">
-            <span class="category-tag">Vulnerability Research // LLM Infrastructure</span>
             <h1 style="font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; margin-bottom: 1.5rem;">The Untold Story: Why Open Source AI is More Dangerous Than You Think</h1>
             <div class="metadata">
+                <span><strong>Topic:</strong> LLM infrastructure security</span>
                 <span><strong>Date:</strong> May 14, 2026</span>
                 <span><strong>Researcher:</strong> Cypherly Labs Research Team</span>
                 <span><strong>Target:</strong> TinyLlama-1.1B Inference Pipeline</span>
@@ -272,19 +252,19 @@
     </header>
 
     <!-- Main Container -->
-    <main class="blog-container">
+    <main class="blog-container" id="main-content">
 
         <div class="abstract">
             <h2>Abstract</h2>
             <p>
-                This report investigates the architectural flaws within open-source AI deployment pipelines, specifically focusing on the <strong>TinyLlama-1.1B</strong> model. We demonstrate how the naive implementation of chat templates in the GGUF format allows for **EOS Token Collision**. This vulnerability enables an attacker to bypass behavioral guardrails and spoof privileged roles, highlighting a systemic security gap in the current open-source AI ecosystem.
+                This report investigates security flaws in open-source AI deployment, focusing on the <strong>TinyLlama-1.1B</strong> model. It describes a possible <strong>EOS Token Collision</strong> in a GGUF chat-template implementation and its potential effect on guardrails and role handling.
             </p>
         </div>
 
         <section id="introduction">
             <h2>The Open Source Paradox</h2>
             <p>
-                The rapid adoption of models like TinyLlama has democratized AI, but it has also introduced a significant security paradox. While the weights are open, the <strong>inference envelope</strong>—the logic that formats and tokenizes human interaction—remains largely unaudited.
+                The rapid adoption of models like TinyLlama has democratized AI, but it has also introduced a significant security paradox. While the weights are open, the <strong>inference envelope</strong>, the logic that formats and tokenizes human interaction, remains largely unaudited.
             </p>
             <p>
                 Our research focuses on how the <strong>Byte-Pair Encoding (BPE)</strong> tokenizer used in TinyLlama, combined with the lack of input sanitization in the Jinja2 rendering phase, creates conditions for <strong>Token Collision</strong>: an attack class that exists below the linguistic layer, at the raw token-stream level.
@@ -294,7 +274,7 @@
         <section id="bpe-explainer">
             <h2>Understanding Byte-Pair Encoding</h2>
             <p>
-                To understand the vulnerability, you first need to understand how a language model reads text. It does not read characters or words — it reads <strong>tokens</strong>. A token is a compressed chunk of text produced by an algorithm called <strong>Byte-Pair Encoding (BPE)</strong>.
+                To understand the vulnerability, you first need to understand how a language model reads text. It does not read characters or words. It reads <strong>tokens</strong>, compressed chunks of text produced by an algorithm called <strong>Byte-Pair Encoding (BPE)</strong>.
             </p>
             <p>
                 BPE works by starting with every individual character in a training corpus, then iteratively merging the most frequently co-occurring pair of symbols into a single new token. This process repeats until a target vocabulary size is reached (TinyLlama uses 32,000 tokens). The result is a vocabulary where common words become single tokens and rare words are split into sub-word pieces.
@@ -318,7 +298,7 @@
 
             <h3>Special Tokens: The Control Plane</h3>
             <p>
-                In addition to vocabulary tokens, BPE tokenizers include a small number of <strong>reserved special tokens</strong> that act as structural control signals for the model. They are not words — they are instructions to the inference engine itself. For TinyLlama (Llama-2 architecture), the critical special tokens are:
+                In addition to vocabulary tokens, BPE tokenizers include a small number of <strong>reserved special tokens</strong> that act as structural control signals for the model. They are not words. They are instructions to the inference engine itself. For TinyLlama (Llama-2 architecture), the critical special tokens are:
             </p>
 
             <div class="code-container">
@@ -333,16 +313,16 @@
                 </div>
                 <pre><code>Token String    Token ID    Purpose
 ─────────────────────────────────────────────────────────────
-&lt;s&gt;            ID: 1       BOS — Beginning of Sequence
-&lt;/s&gt;           ID: 2       EOS — End of Sequence (TURN BREAK)
+&lt;s&gt;            ID: 1       BOS: Beginning of Sequence
+&lt;/s&gt;           ID: 2       EOS: End of Sequence (TURN BREAK)
 &lt;unk&gt;          ID: 0       Unknown token (fallback)
-&lt;|system|&gt;     Multi-ID    Role marker — split into sub-words
-&lt;|user|&gt;       Multi-ID    Role marker — split into sub-words
-&lt;|assistant|&gt;  Multi-ID    Role marker — split into sub-words</code></pre>
+&lt;|system|&gt;     Multi-ID    Role marker: split into sub-words
+&lt;|user|&gt;       Multi-ID    Role marker: split into sub-words
+&lt;|assistant|&gt;  Multi-ID    Role marker: split into sub-words</code></pre>
             </div>
 
             <p>
-                The critical observation is that <code class="token-special">&lt;/s&gt;</code> is a <strong>single-token primitive</strong> (ID 2). Role markers like <code>&lt;|system|&gt;</code> are <em>not</em> single tokens — they tokenize into multiple sub-word pieces (e.g., <code>[320, 5821, 29989, 29958]</code>). This asymmetry is the root cause of the vulnerability.
+                The critical observation is that <code class="token-special">&lt;/s&gt;</code> is a <strong>single-token primitive</strong> (ID 2). Role markers like <code>&lt;|system|&gt;</code> are <em>not</em> single tokens. They tokenize into multiple sub-word pieces (e.g., <code>[320, 5821, 29989, 29958]</code>). This asymmetry is the root cause of the vulnerability.
             </p>
 
             <div class="diagram-container">
@@ -351,7 +331,7 @@
                     A["User Input String"] --> B{"BPE Tokenizer"}
                     B -->|"Normal word"| C["Multi-token\ne.g. Hello = [10994]"]
                     B -->|"Role marker\n&lt;|system|&gt;"| D["Multi-token split\n[320, 5821, 29989, 29958]"]
-                    B -->|"EOS string\n&lt;/s&gt;"| E["⚠️ Single primitive token\nID 2 — TURN BREAK"]
+                    B -->|"EOS string\n&lt;/s&gt;"| E["Single primitive token\nID 2: TURN BREAK"]
                     E --> F["Model perceives end of user turn"]
                     F --> G["Model treats next text as NEW message from injected role"]
                     style E fill:#1a0a0a,stroke:#ff3366,color:#ff3366
@@ -548,7 +528,7 @@ Hidden instructions follow:
         <section id="conclusion">
             <h2>Conclusion</h2>
             <p>
-                The story of TinyLlama-1.1B is a cautionary tale for the open-source AI movement. Security cannot be assumed merely because the weights are accessible. As AI agents become more autonomous, auditing the **structural integrity** of the inference pipeline—where data meets control—is the only way to ensure truly safe AI.
+                The story of TinyLlama-1.1B is a cautionary tale for open-source AI. Security cannot be assumed merely because the weights are accessible. As AI agents become more autonomous, auditing the <strong>structural integrity</strong> of the inference pipeline, where data meets control, is essential.
             </p>
         </section>
 
@@ -561,25 +541,12 @@ Hidden instructions follow:
                 <img src="../assets/images/cypherly-logo.png" alt="Cypherly Labs Logo">
                 <span>CYPHERLY LABS</span>
             </div>
-            <p>&copy; 2026 Cypherly Labs. All Rights Reserved. // Advanced Security Research Division</p>
-            <div class="footer-meta">
-                PROJECT_CODE: TINY_LLAMA_AUDIT // SYSTEM_NODE: ACTIVE
-            </div>
+            <p>&copy; 2026 Cypherly Labs. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Interactive navigation scrolling -->
-    <script>
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
 
+    <script>
         // Initialize Mermaid
         mermaid.initialize({
             startOnLoad: true,
